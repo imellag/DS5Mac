@@ -139,11 +139,11 @@ if (stage) {
         onEnterBack: () => showChapter(chapters[Math.max(shown, 0)]),
       },
     });
-    // The texts that scroll by vertically fade before they reach the
-    // controller.
-    // Measured from where each section fills the screen, so a long text
+    // The hero's text scrolls by vertically and fades before it reaches
+    // the controller.
+    // Measured from where the section fills the screen, so a long text
     // that starts near the controller is not faded at load.
-    const fades = [...document.querySelectorAll('.hero, .download')].map((section) =>
+    const fades = [...document.querySelectorAll('.hero')].map((section) =>
       gsap.to(section.querySelector('.copy'), {
         opacity: 0, ease: 'none',
         scrollTrigger: { trigger: section, start: 'top top', end: () => `+=${innerHeight * 0.22}`, scrub: true },
@@ -151,8 +151,9 @@ if (stage) {
     return () => { tween.scrollTrigger?.kill(); tween.kill(); fades.forEach((fade) => { fade.scrollTrigger?.kill(); fade.kill(); }); };
   });
 
-  // Past the story the page covers the stage, which stops drawing.
-  const end = document.querySelector('#faq');
+  // From the screenshots down the page covers the stage, which stops
+  // drawing.
+  const end = document.querySelector('#screens');
   if (end) {
     ScrollTrigger.create({
       trigger: end,
